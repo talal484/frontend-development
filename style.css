@@ -1,0 +1,420 @@
+/* ============================================
+   CHRONOPANEL — tokens
+   ============================================ */
+:root {
+  --bg: #101215;
+  --panel: #1c1f22;
+  --panel-edge: #2a2d31;
+  --hairline: #34373b;
+  --ghost: #2b2620;
+  --amber: #ffb347;
+  --amber-glow: rgba(255, 179, 71, 0.55);
+  --teal: #4fd1c5;
+  --danger: #e2574c;
+  --text-muted: #8a8d90;
+  --text-dim: #55585c;
+
+  --font-display: "Share Tech Mono", "Courier New", monospace;
+  --font-ui: "Space Grotesk", system-ui, sans-serif;
+
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background:
+    radial-gradient(circle at 50% 0%, #191c1f 0%, var(--bg) 60%);
+  font-family: var(--font-ui);
+  color: var(--text-muted);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ============================================
+   PANEL SHELL
+   ============================================ */
+.panel {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(180deg, var(--panel) 0%, #17191c 100%);
+  border-radius: var(--radius);
+  border: 1px solid var(--panel-edge);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 30px 60px -20px rgba(0, 0, 0, 0.7),
+    0 0 0 6px #0c0d0f;
+  padding: 22px 22px 18px;
+}
+
+.panel__header {
+  /* background-color: white; */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  /* background-color: white; */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand__mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px 2px var(--amber-glow);
+}
+
+.brand__name {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   ROCKER SWITCH (mode toggle)
+   ============================================ */
+.switch {
+  /* background-color: blanchedalmond; */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-ui);
+}
+
+.switch__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  transition: color 0.25s ease;
+}
+
+.switch[aria-checked="false"] .switch__label--left { color: var(--amber); }
+.switch[aria-checked="true"] .switch__label--right { color: var(--amber); }
+
+.switch__track {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  background: #101214;
+  border-radius: 999px;
+  border: 1px solid var(--panel-edge);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+
+  
+  /* box-shadow: */
+    /* inset        inside or outside */
+    /* 0            left/right movement */
+    /* 2px          up/down movement */
+    /* 4px          blur amount */
+    /* rgba(...);   shadow color */
+}
+
+.switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber-glow);
+  transition: transform 0.25s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.switch[aria-checked="true"] .switch__thumb {
+  transform: translateX(20px);
+}
+
+/* ============================================
+   VIEWS
+   ============================================ */
+.view { display: block; }
+.view--hidden { display: none; }
+
+/* ============================================
+   READOUT — ghost segment LED display
+   ============================================ */
+.readout {
+  position: relative;
+  display: block;
+  text-align: center;
+  padding: 28px 8px 22px;
+  background: #0d0f11;
+  border-radius: 12px;
+  border: 1px solid var(--panel-edge);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.65);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.readout::before {
+  content: attr(data-ghost);
+  position: absolute;
+  inset: 0;
+  padding: 28px 8px 22px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 8vw, 44px);
+  letter-spacing: 0.06em;
+  color: var(--ghost);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.readout__value {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 8vw, 44px);
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px var(--amber-glow), 0 0 2px var(--amber-glow);
+}
+
+/* ============================================
+   SUBROW (clock date + format toggle)
+   ============================================ */
+.subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 0 2px;
+}
+
+.subrow__date {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.chip {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  background: rgba(255, 179, 71, 0.08);
+  border: 1px solid rgba(255, 179, 71, 0.35);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.chip:hover { background: rgba(255, 179, 71, 0.16); }
+.chip:focus-visible,
+.btn:focus-visible,
+.switch:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   CONTROLS (clock hint strip)
+   ============================================ */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--hairline);
+}
+
+.controls__hint {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.rivet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #3a3d40;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   CONTROLS — stopwatch buttons
+   ============================================ */
+.controls--buttons {
+  border-top: none;
+  padding-top: 0;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  flex: 1;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 12px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--panel-edge);
+  cursor: pointer;
+  background: #212427;
+  color: var(--text-muted);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: transform 0.08s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:active:not(:disabled) { transform: translateY(2px); }
+
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn--primary {
+  background: var(--amber);
+  color: #1a1305;
+  border-color: var(--amber);
+  box-shadow: 0 0 14px var(--amber-glow);
+}
+
+.btn--primary.is-running {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #2a0a08;
+  box-shadow: 0 0 14px rgba(226, 87, 76, 0.45);
+}
+
+.btn--ghost:hover:not(:disabled) { color: var(--teal); border-color: var(--teal); }
+.btn--danger:hover:not(:disabled) { color: var(--danger); border-color: var(--danger); }
+
+.resumeBtn{
+  display: none;
+}
+
+.glow-button {
+  display: none;
+  flex: 1;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 12px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--panel-edge);
+  cursor: pointer;
+  
+  background-color: #e65c53; /* Button fill color */
+
+  color: #1a0a0d; /* Dark text color */
+  
+  /* Outer glow effect matching the fill color */
+  box-shadow: 0 0 25px rgba(230, 92, 83, 0.45);
+  
+  /* Smooth transition for hover effects */
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover effect */
+.glow-button:hover {
+  background-color: #eb6860;
+  box-shadow: 0 0 35px rgba(230, 92, 83, 0.7);
+  transform: translateY(-1px);
+}
+
+/* Active / Click effect */
+.glow-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 15px rgba(230, 92, 83, 0.4);
+}
+
+/* ============================================
+   LAP TAPE
+   ============================================ */
+.tape {
+  background: #0d0f11;
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  padding: 6px 14px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.tape__empty {
+  margin: 12px 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.tape__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+}
+
+.tape__list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-bottom: 1px dashed var(--hairline);
+}
+
+.tape__list li:last-child { border-bottom: none; }
+
+.tape__list .lap-index { color: var(--teal); }
+.tape__list .lap-time { color: var(--amber); }
+
+/* scrollbar */
+.tape::-webkit-scrollbar { width: 6px; }
+.tape::-webkit-scrollbar-thumb { background: var(--panel-edge); border-radius: 999px; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.panel__footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 380px) {
+  .panel { padding: 18px 16px 14px; }
+  .panel__footer { flex-direction: column; gap: 4px; }
+}
